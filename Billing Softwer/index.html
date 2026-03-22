@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grocery Shop Billing Software</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🛒 Grocery Shop Billing</h1>
+            <p class="tagline">Professional Billing System</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Left Panel: Add Items -->
+            <div class="panel input-panel">
+                <h2>Add Items</h2>
+                <form id="itemForm">
+                    <div class="form-group">
+                        <label for="itemName">Item Name:</label>
+                        <input type="text" id="itemName" placeholder="e.g., Milk, Bread" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="itemPrice">Price (₹):</label>
+                            <input type="number" id="itemPrice" placeholder="0.00" step="0.01" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemQty">Quantity:</label>
+                            <input type="number" id="itemQty" placeholder="1" step="0.01" min="0.01" value="1" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Item</button>
+                </form>
+            </div>
+
+            <!-- Right Panel: Bill -->
+            <div class="panel bill-panel">
+                <h2>Current Bill</h2>
+                <div class="bill-content">
+                    <table class="items-table">
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Price</th>
+                                <th>Qty</th>
+                                <th>Total</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="billItems">
+                            <tr class="empty-row">
+                                <td colspan="5">No items added yet</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="bill-summary">
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">₹0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <label for="discountInput">Discount (%):</label>
+                            <div class="discount-input">
+                                <input type="number" id="discountInput" placeholder="0" min="0" max="100" step="0.01" value="0">
+                                <span id="discountAmount">₹0.00</span>
+                            </div>
+                        </div>
+                        <div class="summary-row">
+                            <label for="taxInput">Tax (%):</label>
+                            <div class="tax-input">
+                                <input type="number" id="taxInput" placeholder="0" min="0" max="100" step="0.01" value="5">
+                                <span id="taxAmount">₹0.00</span>
+                            </div>
+                        </div>
+                        <div class="summary-row total-row">
+                            <strong>Total Amount:</strong>
+                            <strong id="totalAmount">₹0.00</strong>
+                        </div>
+                    </div>
+
+                    <div class="bill-actions">
+                        <button class="btn btn-success" id="generateBillBtn">Generate Bill</button>
+                        <button class="btn btn-info" id="printBtn">Print</button>
+                        <button class="btn btn-danger" id="clearBtn">Clear All</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bill Display Modal -->
+    <div id="billModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="billDisplay" class="bill-display">
+                <!-- Bill will be displayed here -->
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-primary" id="printModalBtn">🖨️ Print</button>
+                <button class="btn btn-secondary" id="closeModalBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
